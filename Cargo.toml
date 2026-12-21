@@ -1,0 +1,29 @@
+[package]
+name = "spotify-to-tidal"
+version = "0.1.0"
+edition = "2024"
+description = "Sync Spotify playlists to Tidal, with careful song matching"
+repository = "https://github.com/MiteshN/spotifyToTidal"
+publish = false
+
+[dependencies]
+any_ascii = "0.3"
+anyhow = "1"
+base64 = "0.23"
+clap = { version = "4", features = ["derive", "env"] }
+dotenvy = "0.15"
+getrandom = "0.4"
+open = "5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+unicode-normalization = "0.1"
+ureq = { version = "3", features = ["json"] }
+url = "2"
+
+[dev-dependencies]
+tiny_http = "0.12"
+
+[profile.release]
+lto = true
+strip = true

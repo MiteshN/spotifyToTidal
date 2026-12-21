@@ -1,6 +1,9 @@
+/target
 .env
+.tidal_token.json
 __pycache__/
 *.pyc
 sync_state.json
 .cache
 venv/
+/data/

@@ -1,0 +1,5 @@
+# Only what the build needs. Above all: no sign-ins and no settings.
+*
+!Cargo.toml
+!Cargo.lock
+!src
