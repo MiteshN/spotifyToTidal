@@ -54,18 +54,18 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/data && chmod 777 /tmp/data
           # As TrueNAS runs it, but nobody has signed in yet: it says so, and keeps running.
-          docker run -d --name t --user 568:568 -v /tmp/data:/data \
+          docker run -d --name trial --user 568:568 -v /tmp/data:/data \
             -e SPOTIFY_CLIENT_ID=test -e TIDAL_CLIENT_ID=test -e CHECK_EVERY=1 spotify-to-tidal:test
           for _ in $(seq 1 20); do
-            if docker logs t 2>&1 | grep -q 'spotify-to-tidal login'; then break; fi
+            if docker logs trial 2>&1 | grep -q 'spotify-to-tidal login'; then break; fi
             sleep 1
           done
-          docker logs t
-          docker logs t 2>&1 | grep -q 'every 1 minutes'
-          docker logs t 2>&1 | grep -q 'you need to sign in to Spotify, with: spotify-to-tidal login'
-          [ "$(docker inspect -f '{{.State.Running}}' t)" = true ]
-          docker exec t spotify-to-tidal report | grep -q 'Nothing to report'
-          docker rm -f t
+          docker logs trial
+          docker logs trial 2>&1 | grep -q 'every 1 minutes'
+          docker logs trial 2>&1 | grep -q 'you need to sign in to Spotify, with: spotify-to-tidal login'
+          [ "$(docker inspect -f '{{.State.Running}}' trial)" = true ]
+          docker exec trial spotify-to-tidal report | grep -q 'Nothing to report'
+          docker rm -f trial
 
       - name: Log in to GitHub Container Registry
         if: env.PUBLISH == 'true'
